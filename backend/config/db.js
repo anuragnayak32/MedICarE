@@ -1,7 +1,10 @@
 import mongoose from "mongoose";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 export const connectDB = async () => {
-    await mongoose.connect("mongodb+srv://anayak2059_db_user:gdK4fK4q8MIz81FD@cluster0.3zgkw9u.mongodb.net/MediCare")
+    await mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB connected successfully")
     })

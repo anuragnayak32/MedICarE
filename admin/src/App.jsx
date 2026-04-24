@@ -2,6 +2,7 @@ import React from 'react'
 import {Link, Route, Routes} from "react-router-dom";
 import Hero from "./pages/Hero.jsx";
 import Home from "./pages/Home.jsx";
+import Add from "./components/AddPage.jsx";
 import { useUser } from '@clerk/react';
 
 
@@ -34,13 +35,23 @@ const App = () => {
    <Routes>
     <Route path='/' element={<Hero />} />
 
-    <Route path='/h' 
+    <Route 
+      path='/h' 
       element={
-      <RequireAuth >
-      <Home />
-    </RequireAuth>
+        <RequireAuth >
+            <Home />
+        </RequireAuth>
     }
     />
+    <Route 
+      path="/add" 
+      element={
+        < RequireAuth>
+          <Add/>
+        </RequireAuth>
+      } 
+    />
+
    </Routes>
   );
 };
